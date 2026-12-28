@@ -1,42 +1,30 @@
 # `metapsyData`
 
-  
+### Overview
 
-## Overview
+The `metapsyData` package gives you access to the
+[Metapsy](https://www.metapsy.org) meta-analytic psychotherapy databases
+in R.
 
-This package allows you to access the [Metapsy](https://www.metapsy.org)
-meta-analytic psychotherapy databases in R. To install the metapsyData
-package, use the following code:
+Use [`getData()`](reference/getData.md) with a [database
+shorthand](https://docs.metapsy.org/databases/#shorthand) to load a
+database into your R environment. To see all available databases and
+their shorthands, run [`listData()`](reference/listData.md). Each
+database has a detailed documentation entry on
+[docs.metapsy.org](https://docs.metapsy.org/databases/).
 
-``` r
-if (!require("remotes"))
-  install.packages("remotes")
-remotes::install_github("metapsy-project/metapsyData")
-```
+Databases that are loaded into R can be analyzed directly with the
+[`metapsyTools`](https://tools.metapsy.org) package.
 
-The metapsyData package allows to access the Metapsy meta-analytic
-psychotherapy databases directly in your R environment. Once installed,
-simply use the `getData` function and insert the [database
-shorthand](https://docs.metapsy.org/databases/#shorthand) to save the
-data locally.
-
-To search for available databases in metapsyData and their shorthands,
-run the `listData` function. All databases included in metapsyData come
-with an extensive documentation entry on
-[docs.metapsy.org](https://docs.metapsy.org/databases).
-
-Databases loaded into the R environment can directly be analyzed using
-functions of the [metapsyTools](https://tools.metapsy.org) package.
-
-  
-
-## Usage Example
+### Usage Example
 
 ``` r
+library(metapsyData)
+
 # List all available databases
 listData()
 
-# Get latest version of the 'inpatients' database
+# Get latest version of the 'depression-inpatients' database
 d <- getData("depression-inpatients")
 
 # Show variable description
@@ -50,18 +38,32 @@ library(metapsyTools)
 runMetaAnalysis(d)
 ```
 
-# Package index
+### Installation
 
-## Main functions
+The `metapsyData` package lives in a **GitHub repository**. You can
+install it using the code below:
+
+``` r
+if (!require("pak"))
+  install.packages("pak")
+pak::pkg_install("metapsy-project/metapsyData")
+```
+
+# Function Reference
+
+## Main Functions
+
+Functions to find and download the databases.
 
 - [`listData()`](listData.md) : List all available databases
 - [`getData()`](getData.md) : Import Metapsy databases into the R
   environment
+- [`updateZenodoAccessToken()`](updateZenodoAccessToken.md) : Update
+  Zenodo API Access Token
 
-## Additional S3 methods & data
+## S3 Methods
 
-- [`depression`](depression.md) : Meta-Analytic Depression Psychotherapy
-  Database Dataset
+How the objects returned by the main functions are printed.
 
 - [`print(`*`<listData>`*`)`](print.listData.md) :
 
@@ -71,9 +73,12 @@ runMetaAnalysis(d)
 
   Print `metapsyDatabase` objects
 
+## Datasets
+
+Two datasets included in the package, available without download.
+
+- [`depression`](depression.md) : Meta-Analytic Depression Psychotherapy
+  Database Dataset
 - [`suicide`](suicide.md) : Meta-Analytic Suicide Prevention Database
   Dataset
-
-- [`updateZenodoAccessToken()`](updateZenodoAccessToken.md) : Update
-  Zenodo API Access Token
 

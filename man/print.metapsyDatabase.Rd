@@ -7,17 +7,17 @@
 \method{print}{metapsyDatabase}(x, first = NULL, last = NULL, ...)
 }
 \arguments{
-\item{x}{A database of class \code{metapsyDatabase} imported using \code{\link[=getData]{getData()}}.}
+\item{x}{An object of class \code{metapsyDatabase}, imported using \code{\link[=getData]{getData()}}.}
 
-\item{first}{Number of first rows to be printed.}
+\item{first}{\code{numeric}. Print only this number of rows from the start of the dataset.}
 
-\item{last}{Number of last rows to be printed.}
+\item{last}{\code{numeric}. Print only this number of rows from the end of the dataset.}
 
-\item{...}{Additional arguments.}
+\item{...}{Additional arguments (not used).}
 }
 \description{
-Prints the dataset (\code{data}) if objects returned by \code{\link[=getData]{getData()}} are of class
-\code{metapsyDatabase} (i.e. if \code{include.metadata=TRUE}).
+Prints the dataset stored in objects returned by \code{\link[=getData]{getData()}}
+(if \code{include.metadata = TRUE}). By default, all rows are printed.
 }
 \author{
 Mathias Harrer \email{mathias.h.harrer@gmail.com},

@@ -1,8 +1,10 @@
 # Update Zenodo API Access Token
 
-This function allows you to update or set your Zenodo API access token.
-The token will be saved to your `.Renviron` file for permanent storage
-and will also be set for the current R session.
+This function sets or updates your Zenodo API access token. The token is
+saved in your `.Renviron` file, so that it is available in all future R
+sessions, and is also set for the current session. A token is optional,
+but makes [`getData()`](getData.md) faster and less likely to reach
+Zenodo's rate limits.
 
 ## Usage
 
@@ -15,9 +17,9 @@ updateZenodoAccessToken(token = NULL)
 - token:
 
   `character`. The Zenodo API access token. If `NULL` (default), the
-  function will interactively prompt you to enter the token. You can
-  create a token
-  [here](https://zenodo.org/account/settings/applications/tokens/new/).
+  function will interactively prompt you to enter the token. Tokens can
+  be created [on
+  Zenodo](https://zenodo.org/account/settings/applications/tokens/new/).
 
 ## Value
 
@@ -37,9 +39,11 @@ The function performs the following actions:
 
 - If a token already exists in `.Renviron`, it will be updated
 
-After updating the token, you may need to restart R/RStudio for the
-changes to take full effect, though the token will be available in the
-current session immediately.
+The token can be used in the current session immediately. Other R
+sessions that are already open must be restarted to use it.
+
+Treat your token like a password: do not include it in scripts that you
+share.
 
 ## See also
 

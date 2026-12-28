@@ -1,9 +1,9 @@
 # List all available databases
 
-This function lists all publicly available Metapsy databases. It prints
-all database
-[shorthands](https://docs.metapsy.org/databases/#shorthand), which can
-be used to import data using [`getData()`](getData.md).
+This function lists all publicly available Metapsy databases and their
+[shorthands](https://docs.metapsy.org/databases/#shorthand). Use a
+shorthand in [`getData()`](getData.md) to import the database. An
+internet connection is required.
 
 ## Usage
 
@@ -13,8 +13,8 @@ listData()
 
 ## Value
 
-Returns a `data.frame` of all available databases by shorthand, along
-with a URL for the database documentation entry.
+Returns a `data.frame` with the shorthand (`shorthand`) of all available
+databases and the URL of their documentation entry (`url`).
 
 ## See also
 

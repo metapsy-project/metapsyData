@@ -1,14 +1,14 @@
 #' List all available databases
 #'
-#' This function lists all publicly available Metapsy databases. It prints all
-#' database [shorthands](https://docs.metapsy.org/databases/#shorthand), which can
-#' be used to import data using [getData()].
+#' This function lists all publicly available Metapsy databases and their
+#' [shorthands](https://docs.metapsy.org/databases/#shorthand). Use a shorthand
+#' in [getData()] to import the database. An internet connection is required.
 #'
 #' @usage listData()
 #'
 #'
-#' @return Returns a \code{data.frame} of all available databases by shorthand,
-#' along with a URL for the database documentation entry.
+#' @return Returns a \code{data.frame} with the shorthand (`shorthand`) of all available
+#' databases and the URL of their documentation entry (`url`).
 #'
 #' @examples
 #' \dontrun{
@@ -70,7 +70,7 @@ listData = function(){
 #' Prints the available databases returned by [listData()].
 #'
 #' @param x An object of class `listData`.
-#' @param ... Additional arguments.
+#' @param ... Additional arguments (not used).
 #'
 #' @author Mathias Harrer \email{mathias.h.harrer@@gmail.com},
 #' Paula Kuper \email{paula.r.kuper@@gmail.com}, Pim Cuijpers \email{p.cuijpers@@vu.nl}

@@ -5,16 +5,30 @@
 \alias{depression}
 \title{Meta-Analytic Depression Psychotherapy Database Dataset}
 \format{
-An object of class \code{data.frame} with 411 rows and 20 columns.
+A \code{data.frame} with 411 rows and 20 variables, including:
+\itemize{
+\item \code{study}, \code{year}: Study name and year of publication.
+\item \code{g}, \code{SE}: Effect size (Hedges' \emph{g}) and its standard error.
+\item \code{n_intervention}, \code{n_control}, \code{n}: Sample size in the intervention group, the
+control group, and in total.
+\item \code{type}, \code{format}, \code{n_sessions}: Type, format and number of sessions of the
+intervention.
+\item \code{control_type}: Type of the control group.
+\item \code{age_category}, \code{target_group}, \code{comorbid_disorder}, \code{mean_age}, \code{percent_women},
+\code{recruitment}, \code{diagnosis}, \code{country}: Characteristics of the participants and the trial.
+\item \code{quality_criteria}: Quality rating of the trial (0 to 4).
+}
 }
 \source{
-Meta-Analytic Depression Psychotherapy Database, maintained by the VU University Amsterdam.
+Meta-Analytic Depression Psychotherapy Database, maintained by the Vrije Universiteit Amsterdam.
 }
 \usage{
 data(depression)
 }
 \description{
-Meta-Analytic Depression Psychotherapy Database Dataset
+Effect sizes of trials that compared psychotherapy for depression with a control
+group, published between 1977 and 2018. This is a fixed dataset that is included in the
+package and is not updated. Use \code{\link[=getData]{getData()}} to download the current databases.
 }
 \author{
 Pim Cuijpers

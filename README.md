@@ -6,7 +6,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281/zenodo.6566924-blue)](https://doi.org/10.5281/zenodo.6566924)
 [![Netlify Status](https://api.netlify.com/api/v1/badges/68f8ecb5-abc5-4cd3-a3e3-0d0526768abf/deploy-status)](https://app.netlify.com/sites/metapsydata/deploys)
 
-This package allows you to access the meta-analytic psychotherapy databases in R. To install the `metapsyData` package, use the following code:
+This package gives you access to the [Metapsy](https://www.metapsy.org) meta-analytic psychotherapy databases in R. To install the `metapsyData` package, use the following code:
 
 ```r
 if (!require("devtools"))
@@ -14,17 +14,19 @@ if (!require("devtools"))
 devtools::install_github("metapsy-project/metapsyData")
 ```
 
-The `metapsyData` package allows to access the Metapsy meta-analytic psychotherapy databases direct in your `R` environment. Once installed, simply use the `getData` function and insert the [database shorthand](https://docs.metapsy.org/databases/#shorthand) to save the data locally. The documentation of the package is also hosted by [rdrr.io](https://rdrr.io/github/metapsy-project/metapsyData/).
+Once installed, use the `getData()` function with a [database shorthand](https://docs.metapsy.org/databases/#shorthand) to load a database into your R environment. The documentation of the package can be found at [data.metapsy.org](https://data.metapsy.org).
 
-To search for available databases in `metapsyData` and their shorthands, run the `listData()` function. All databases included in `metapsyData` come with an extensive documentation entry on [docs.metapsy.org](https://docs.metapsy.org/databases).
+To see all available databases and their shorthands, run `listData()`. Each database has a detailed documentation entry on [docs.metapsy.org](https://docs.metapsy.org/databases).
 
 ## Usage Example
 
-```
+```r
+library(metapsyData)
+
 # List all available databases
 listData()
 
-# Get latest version of the 'inpatients' database
+# Get latest version of the 'depression-inpatients' database
 d <- getData("depression-inpatients")
 
 # Show variable description

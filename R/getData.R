@@ -1,58 +1,58 @@
 #' Import Metapsy databases into the R environment
 #'
-#' This function allows to download all publicly available versions of Metapsy
+#' This function downloads any publicly available version of the Metapsy
 #' databases into your R environment.
 #'
 #' @usage getData(shorthand,
 #'         version = NULL,
 #'         include.metadata = TRUE)
 #'
-#' @param shorthand \code{character}. The shorthand assigned to the database that
+#' @param shorthand \code{character}. The shorthand of the database that
 #' should be downloaded. Shorthands are listed under "Metadata" in the
-#' [database documentation entry](https://docs.metapsy.org/databases). Alternatively,
-#' all available databases and their shortcodes can be accessed by running [listData()].
+#' [database documentation entry](https://docs.metapsy.org/databases). You can also
+#' run [listData()] to see all available databases and their shorthands.
 #' @param version \code{character}. The version number to be downloaded. Default is
 #' \code{NULL}, which downloads the latest version.
 #' @param include.metadata \code{logical}. If set to \code{TRUE}, the function will
-#' return an [R6::R6Class()] object that includes metadata associated with the database
-#' version. See "Value".
+#' return an [R6::R6Class()] object that also includes the metadata of this database
+#' version (see "Value"). If set to \code{FALSE}, only the dataset is returned.
 #'
 #' @return If \code{include.metadata} is set to \code{TRUE}, the `getData` function
-#' will return both the requested dataset itself, as well as the metadata associated
-#' within in it. Metadata items included by default are:
+#' returns the requested dataset (stored in the `data` element) together with its
+#' metadata. The following metadata items are included:
 #'
-#' - `database.doi`: The digital object identifier of the database ("Concept DOI"
-#' in the [Zenodo API](https://zenodo.org/). This DOI will always resolve to the
-#' latest database version).
+#' - `database.doi`: The digital object identifier of the database (the "Concept DOI"
+#' on [Zenodo](https://zenodo.org/)). This DOI always resolves to the
+#' latest database version.
 #' - `documentation.url`: URL of the database documentation entry on the
 #' [Metapsy Documentation page](https://docs.metapsy.org/databases/).
-#' - `github.repo.url`: URL of the specific Github repository state at which the
-#' database was released.
-#' - `last.search`: Date of the last search.
-#' - `last.updated`: Date of the last database updated (release).
+#' - `github.repo.url`: URL of the GitHub repository in the state in which this
+#' version was released.
+#' - `last.search`: Date of the last literature search.
+#' - `last.updated`: Date of the last database update (release).
 #' - `license`: License of the database.
 #' - `repository.download.url`: Link to download the entire database from Zenodo.
 #' - `title`: Title of the database (including its version).
 #' - `variable.description`: Description of the variables included in the dataset.
 #' - `version`: Version of the database.
 #' - `version.doi`: DOI associated with the specific version of the database. In contrast to
-#' the `database.doi`, this identifier will also link to this specific database version.
+#' the `database.doi`, this identifier always links to this specific version.
 #'
 #' The returned [R6::R6Class()] object also contains a few helpful functions,
-#' which can be called directly from the object:
+#' which can be called directly from the object, e.g. `d$openDocumentation()`:
 #'
-#' - `downloadZip()`: This will download the database (including metadata) as a
+#' - `downloadZip()`: Downloads the database (including metadata) as a
 #' .zip file from its Zenodo repository.
-#' - `openDocumentation()`: This opens the database documentation entry on
+#' - `openDocumentation()`: Opens the database documentation entry on
 #' the [Metapsy Documentation page](https://docs.metapsy.org/databases/).
-#' - `openGitRepo()`: This opens the Github repository of the database at the state of
+#' - `openGitRepo()`: Opens the GitHub repository of the database in the state of
 #' its release.
-#' - `returnMetadata()`: Returns the entire metadata stored in the `metapsyDatabase`
+#' - `returnMetadata()`: Returns all metadata stored in the `metapsyDatabase`
 #' R6 object as a `list`.
-#' - `variableDescription()`: This prints a variable description of the database
-#' in the R Console.
+#' - `variableDescription()`: Prints a description of all variables in the database
+#' to the R console.
 #'
-#' If `include.metadata` is `FALSE`, the function will return the dataset
+#' If `include.metadata` is `FALSE`, the function returns the dataset
 #' as a simple `data.frame`.
 #'
 #' @details
@@ -70,8 +70,8 @@
 #'   retrieve all versions, but this is faster with a token due to larger page sizes.
 #' }
 #'
-#' If no token is set, the function will optionally prompt you to set one. You can
-#' also set or update your token at any time using [updateZenodoAccessToken()].
+#' If no token is set, the function asks if you want to set one; you can also
+#' continue without a token. You can set or update your token at any time using [updateZenodoAccessToken()].
 #'
 #' To create a Zenodo API access token:
 #' \enumerate{
@@ -82,8 +82,8 @@
 #' }
 #'
 #' The token will be saved to your `.Renviron` file for permanent storage across
-#' R sessions. The function automatically validates tokens and will clear invalid
-#' or expired tokens.
+#' R sessions. The function checks the token each time it is used. Tokens that turn
+#' out to be invalid or expired are removed, also from the `.Renviron` file.
 #'
 #' @examples
 #' \dontrun{
@@ -822,13 +822,13 @@ getData = function(shorthand,
 
 #' Print `metapsyDatabase` objects
 #'
-#' Prints the dataset (`data`) if objects returned by [getData()] are of class
-#' `metapsyDatabase` (i.e. if `include.metadata=TRUE`).
+#' Prints the dataset stored in objects returned by [getData()]
+#' (if `include.metadata = TRUE`). By default, all rows are printed.
 #'
-#' @param x A database of class `metapsyDatabase` imported using [getData()].
-#' @param first Number of first rows to be printed.
-#' @param last Number of last rows to be printed.
-#' @param ... Additional arguments.
+#' @param x An object of class `metapsyDatabase`, imported using [getData()].
+#' @param first `numeric`. Print only this number of rows from the start of the dataset.
+#' @param last `numeric`. Print only this number of rows from the end of the dataset.
+#' @param ... Additional arguments (not used).
 #'
 #' @author Mathias Harrer \email{mathias.h.harrer@@gmail.com},
 #' Paula Kuper \email{paula.r.kuper@@gmail.com}, Pim Cuijpers \email{p.cuijpers@@vu.nl}
@@ -852,15 +852,16 @@ print.metapsyDatabase = function(x, first=NULL, last=NULL, ...){
 
 #' Update Zenodo API Access Token
 #'
-#' This function allows you to update or set your Zenodo API access token.
-#' The token will be saved to your `.Renviron` file for permanent storage
-#' and will also be set for the current R session.
+#' This function sets or updates your Zenodo API access token. The token is saved
+#' in your `.Renviron` file, so that it is available in all future R sessions, and is
+#' also set for the current session. A token is optional, but makes [getData()] faster
+#' and less likely to reach Zenodo's rate limits.
 #'
 #' @usage updateZenodoAccessToken(token = NULL)
 #'
 #' @param token \code{character}. The Zenodo API access token. If \code{NULL}
 #' (default), the function will interactively prompt you to enter the token.
-#' You can create a token [here](https://zenodo.org/account/settings/applications/tokens/new/).
+#' Tokens can be created [on Zenodo](https://zenodo.org/account/settings/applications/tokens/new/).
 #'
 #' @details
 #' The function performs the following actions:
@@ -872,9 +873,10 @@ print.metapsyDatabase = function(x, first=NULL, last=NULL, ...){
 #'   \item If a token already exists in `.Renviron`, it will be updated
 #' }
 #'
-#' After updating the token, you may need to restart R/RStudio for the changes
-#' to take full effect, though the token will be available in the current
-#' session immediately.
+#' The token can be used in the current session immediately. Other R sessions that
+#' are already open must be restarted to use it.
+#'
+#' Treat your token like a password: do not include it in scripts that you share.
 #'
 #' @return Invisibly returns \code{TRUE} if successful, \code{FALSE} otherwise.
 #'

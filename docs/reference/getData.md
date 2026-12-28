@@ -1,7 +1,7 @@
 # Import Metapsy databases into the R environment
 
-This function allows to download all publicly available versions of
-Metapsy databases into your R environment.
+This function downloads any publicly available version of the Metapsy
+databases into your R environment.
 
 ## Usage
 
@@ -15,11 +15,11 @@ getData(shorthand,
 
 - shorthand:
 
-  `character`. The shorthand assigned to the database that should be
-  downloaded. Shorthands are listed under "Metadata" in the [database
-  documentation entry](https://docs.metapsy.org/databases).
-  Alternatively, all available databases and their shortcodes can be
-  accessed by running [`listData()`](listData.md).
+  `character`. The shorthand of the database that should be downloaded.
+  Shorthands are listed under "Metadata" in the [database documentation
+  entry](https://docs.metapsy.org/databases). You can also run
+  [`listData()`](listData.md) to see all available databases and their
+  shorthands.
 
 - version:
 
@@ -30,28 +30,28 @@ getData(shorthand,
 
   `logical`. If set to `TRUE`, the function will return an
   [`R6::R6Class()`](https://r6.r-lib.org/reference/R6Class.html) object
-  that includes metadata associated with the database version. See
-  "Value".
+  that also includes the metadata of this database version (see
+  "Value"). If set to `FALSE`, only the dataset is returned.
 
 ## Value
 
-If `include.metadata` is set to `TRUE`, the `getData` function will
-return both the requested dataset itself, as well as the metadata
-associated within in it. Metadata items included by default are:
+If `include.metadata` is set to `TRUE`, the `getData` function returns
+the requested dataset (stored in the `data` element) together with its
+metadata. The following metadata items are included:
 
-- `database.doi`: The digital object identifier of the database
-  ("Concept DOI" in the [Zenodo API](https://zenodo.org/). This DOI will
-  always resolve to the latest database version).
+- `database.doi`: The digital object identifier of the database (the
+  "Concept DOI" on [Zenodo](https://zenodo.org/)). This DOI always
+  resolves to the latest database version.
 
 - `documentation.url`: URL of the database documentation entry on the
   [Metapsy Documentation page](https://docs.metapsy.org/databases/).
 
-- `github.repo.url`: URL of the specific Github repository state at
-  which the database was released.
+- `github.repo.url`: URL of the GitHub repository in the state in which
+  this version was released.
 
-- `last.search`: Date of the last search.
+- `last.search`: Date of the last literature search.
 
-- `last.updated`: Date of the last database updated (release).
+- `last.updated`: Date of the last database update (release).
 
 - `license`: License of the database.
 
@@ -66,31 +66,31 @@ associated within in it. Metadata items included by default are:
 - `version`: Version of the database.
 
 - `version.doi`: DOI associated with the specific version of the
-  database. In contrast to the `database.doi`, this identifier will also
-  link to this specific database version.
+  database. In contrast to the `database.doi`, this identifier always
+  links to this specific version.
 
 The returned
 [`R6::R6Class()`](https://r6.r-lib.org/reference/R6Class.html) object
 also contains a few helpful functions, which can be called directly from
-the object:
+the object, e.g. `d$openDocumentation()`:
 
-- `downloadZip()`: This will download the database (including metadata)
-  as a .zip file from its Zenodo repository.
+- `downloadZip()`: Downloads the database (including metadata) as a .zip
+  file from its Zenodo repository.
 
-- `openDocumentation()`: This opens the database documentation entry on
-  the [Metapsy Documentation page](https://docs.metapsy.org/databases/).
+- `openDocumentation()`: Opens the database documentation entry on the
+  [Metapsy Documentation page](https://docs.metapsy.org/databases/).
 
-- `openGitRepo()`: This opens the Github repository of the database at
-  the state of its release.
+- `openGitRepo()`: Opens the GitHub repository of the database in the
+  state of its release.
 
-- `returnMetadata()`: Returns the entire metadata stored in the
+- `returnMetadata()`: Returns all metadata stored in the
   `metapsyDatabase` R6 object as a `list`.
 
-- `variableDescription()`: This prints a variable description of the
-  database in the R Console.
+- `variableDescription()`: Prints a description of all variables in the
+  database to the R console.
 
-If `include.metadata` is `FALSE`, the function will return the dataset
-as a simple `data.frame`.
+If `include.metadata` is `FALSE`, the function returns the dataset as a
+simple `data.frame`.
 
 ## Details
 
@@ -110,9 +110,9 @@ token is not required, setting one provides several benefits:
   pagination to retrieve all versions, but this is faster with a token
   due to larger page sizes.
 
-If no token is set, the function will optionally prompt you to set one.
-You can also set or update your token at any time using
-[`updateZenodoAccessToken()`](updateZenodoAccessToken.md).
+If no token is set, the function asks if you want to set one; you can
+also continue without a token. You can set or update your token at any
+time using [`updateZenodoAccessToken()`](updateZenodoAccessToken.md).
 
 To create a Zenodo API access token:
 
@@ -128,8 +128,9 @@ To create a Zenodo API access token:
     it.
 
 The token will be saved to your `.Renviron` file for permanent storage
-across R sessions. The function automatically validates tokens and will
-clear invalid or expired tokens.
+across R sessions. The function checks the token each time it is used.
+Tokens that turn out to be invalid or expired are removed, also from the
+`.Renviron` file.
 
 ## See also
 

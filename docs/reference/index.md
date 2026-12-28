@@ -1,15 +1,18 @@
-# Package index
+# Function Reference
 
-## Main functions
+## Main Functions
+
+Functions to find and download the databases.
 
 - [`listData()`](listData.md) : List all available databases
 - [`getData()`](getData.md) : Import Metapsy databases into the R
   environment
+- [`updateZenodoAccessToken()`](updateZenodoAccessToken.md) : Update
+  Zenodo API Access Token
 
-## Additional S3 methods & data
+## S3 Methods
 
-- [`depression`](depression.md) : Meta-Analytic Depression Psychotherapy
-  Database Dataset
+How the objects returned by the main functions are printed.
 
 - [`print(`*`<listData>`*`)`](print.listData.md) :
 
@@ -19,8 +22,11 @@
 
   Print `metapsyDatabase` objects
 
+## Datasets
+
+Two datasets included in the package, available without download.
+
+- [`depression`](depression.md) : Meta-Analytic Depression Psychotherapy
+  Database Dataset
 - [`suicide`](suicide.md) : Meta-Analytic Suicide Prevention Database
   Dataset
-
-- [`updateZenodoAccessToken()`](updateZenodoAccessToken.md) : Update
-  Zenodo API Access Token

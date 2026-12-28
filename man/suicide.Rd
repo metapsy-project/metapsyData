@@ -5,16 +5,29 @@
 \alias{suicide}
 \title{Meta-Analytic Suicide Prevention Database Dataset}
 \format{
-An object of class \code{data.frame} with 113 rows and 21 columns.
+A \code{data.frame} with 113 rows and 21 variables, including:
+\itemize{
+\item \code{Study}, \code{Year}: Study name and year of publication.
+\item \code{Intervention}, \code{Comparison}: Type of the intervention and of the control group.
+\item \verb{Hedges' g ideation}, \verb{Standard Error Ideation}: Effect on suicidal ideation and its
+standard error.
+\item \code{RR_attempts}, \code{SE_attempts}: Effect on suicide attempts and its standard error.
+\item \verb{Total number of participants}, \code{N_sessions}: Sample size and number of sessions.
+\item \code{Age_group}, \verb{Target Group}, \code{Recruitment}, \code{Disorder}, \code{Country}: Characteristics
+of the participants and the trial.
+\item Variables starting with \code{RoB}: Risk of bias ratings.
+}
 }
 \source{
-Meta-Analytic Suicide Prevention Database, maintained by the VU University Amsterdam and 113 Zelfmoordpreventie.
+Meta-Analytic Suicide Prevention Database, maintained by the Vrije Universiteit Amsterdam and 113 Zelfmoordpreventie.
 }
 \usage{
 data(suicide)
 }
 \description{
-Meta-Analytic Suicide Prevention Database Dataset
+Effects of trials on psychological interventions for suicidal ideation and suicide
+attempts, published between 1985 and 2021. This is a fixed dataset that is included in
+the package and is not updated. Use \code{\link[=getData]{getData()}} to download the current databases.
 }
 \author{
 Wouter van Ballegooijen, Josine Rawee

@@ -7,13 +7,13 @@
 listData()
 }
 \value{
-Returns a \code{data.frame} of all available databases by shorthand,
-along with a URL for the database documentation entry.
+Returns a \code{data.frame} with the shorthand (\code{shorthand}) of all available
+databases and the URL of their documentation entry (\code{url}).
 }
 \description{
-This function lists all publicly available Metapsy databases. It prints all
-database \href{https://docs.metapsy.org/databases/#shorthand}{shorthands}, which can
-be used to import data using \code{\link[=getData]{getData()}}.
+This function lists all publicly available Metapsy databases and their
+\href{https://docs.metapsy.org/databases/#shorthand}{shorthands}. Use a shorthand
+in \code{\link[=getData]{getData()}} to import the database. An internet connection is required.
 }
 \examples{
 \dontrun{

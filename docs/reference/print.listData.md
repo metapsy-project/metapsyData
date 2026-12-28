@@ -17,7 +17,7 @@ print(x, ...)
 
 - ...:
 
-  Additional arguments.
+  Additional arguments (not used).
 
 ## Author
 

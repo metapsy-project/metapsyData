@@ -1,8 +1,8 @@
 # Print `metapsyDatabase` objects
 
-Prints the dataset (`data`) if objects returned by
-[`getData()`](getData.md) are of class `metapsyDatabase` (i.e. if
-`include.metadata=TRUE`).
+Prints the dataset stored in objects returned by
+[`getData()`](getData.md) (if `include.metadata = TRUE`). By default,
+all rows are printed.
 
 ## Usage
 
@@ -15,20 +15,21 @@ print(x, first = NULL, last = NULL, ...)
 
 - x:
 
-  A database of class `metapsyDatabase` imported using
+  An object of class `metapsyDatabase`, imported using
   [`getData()`](getData.md).
 
 - first:
 
-  Number of first rows to be printed.
+  `numeric`. Print only this number of rows from the start of the
+  dataset.
 
 - last:
 
-  Number of last rows to be printed.
+  `numeric`. Print only this number of rows from the end of the dataset.
 
 - ...:
 
-  Additional arguments.
+  Additional arguments (not used).
 
 ## Author
 

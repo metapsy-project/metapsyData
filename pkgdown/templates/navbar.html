@@ -1,0 +1,34 @@
+{{#navbar}}
+<div class="mt-strip">
+  <div class="mt-frame mt-strip-inner">
+    <a class="mt-news" href="https://docs.metapsy.org/databases/"><span class="mt-news-label"><span class="mt-news-kicker">Version {{#package}}{{version}}{{/package}}</span>&nbsp;&nbsp;Browse the databases</span><svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <ul class="mt-quick" aria-label="Metapsy links">
+      <li><a href="https://www.metapsy.org"><img src="{{#site}}{{root}}{{/site}}figures/metapsy-hexagon.png" class="mt-quick-hexagon" alt="" width="10" height="12">metapsy.org</a></li>
+      <li><a href="https://docs.metapsy.org">Documentation</a></li>
+      <li><a href="https://github.com/metapsy-project"><span class="fab fa-github" aria-hidden="true"></span><code>metapsy-project</code></a></li>
+      <li><a href="https://zenodo.org/communities/metapsy/"><img src="{{#site}}{{root}}{{/site}}figures/zenodo-mark.png" class="mt-quick-zenodo" alt="" width="15" height="11">Zenodo</a></li>
+    </ul>
+  </div>
+</div>
+<nav class="navbar navbar-expand-lg mt-nav" aria-label="{{#translate}}{{site_nav}}{{/translate}}">
+  <div class="mt-frame mt-nav-inner">
+    <a class="navbar-brand mt-brand" href="{{#site}}{{root}}{{/site}}index.html">{{#site}}{{title}}{{/site}}<sup class="mt-version"><span class="visually-hidden">version </span>{{#package}}{{version}}{{/package}}</sup></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="{{#translate}}{{toggle_nav}}{{/translate}}">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div id="navbar" class="collapse navbar-collapse">
+      {{#left}}
+      <ul class="navbar-nav me-auto">
+      {{{.}}}
+      </ul>
+      {{/left}}
+      {{#right}}
+      <ul class="navbar-nav mt-nav-right">
+      {{{.}}}
+      <li class="nav-item"><button class="nav-link mt-theme" type="button" aria-label="Switch between light and dark mode" hidden><svg class="mt-sun" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6M8 .8v1.7M8 13.5v1.7M.8 8h1.7M13.5 8h1.7M2.9 2.9l1.2 1.2M11.9 11.9l1.2 1.2M13.1 2.9l-1.2 1.2M4.1 11.9l-1.2 1.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg><svg class="mt-moon" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg></button></li>
+      </ul>
+      {{/right}}
+    </div>
+  </div>
+</nav>
+{{/navbar}}

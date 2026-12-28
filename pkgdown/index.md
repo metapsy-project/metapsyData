@@ -1,32 +1,22 @@
-<h1><code style="background: white; font-size: 45px !important; font-weight: 500; color: black;">metapsyData</code></h1>
+# `metapsyData`
 
-<br></br>
+### Overview {#overview}
 
-## Overview
+The `metapsyData` package gives you access to the [Metapsy](https://www.metapsy.org) meta-analytic psychotherapy databases in R.
 
-This package allows you to access the [Metapsy](https://www.metapsy.org) meta-analytic psychotherapy databases in R. To install the metapsyData package, use the following code:
+Use [`getData()`](reference/getData.html) with a [database shorthand](https://docs.metapsy.org/databases/#shorthand) to load a database into your R environment. To see all available databases and their shorthands, run [`listData()`](reference/listData.html). Each database has a detailed documentation entry on [docs.metapsy.org](https://docs.metapsy.org/databases/).
 
-```r
-if (!require("remotes"))
-  install.packages("remotes")
-remotes::install_github("metapsy-project/metapsyData")
-```
+Databases that are loaded into R can be analyzed directly with the [`metapsyTools`](https://tools.metapsy.org) package.
 
-The metapsyData package allows to access the Metapsy meta-analytic psychotherapy databases directly in your R environment. Once installed, simply use the `getData` function and insert the [database shorthand](https://docs.metapsy.org/databases/#shorthand) to save the data locally.
+### Usage Example {#usage-example}
 
-To search for available databases in metapsyData and their shorthands, run the `listData` function. All databases included in metapsyData come with an extensive documentation entry on [docs.metapsy.org](https://docs.metapsy.org/databases).
+``` r
+library(metapsyData)
 
-Databases loaded into the R environment can directly be analyzed using functions of the [metapsyTools](https://tools.metapsy.org) package. 
-
-<br></br>
-
-## Usage Example
-
-```r
 # List all available databases
 listData()
 
-# Get latest version of the 'inpatients' database
+# Get latest version of the 'depression-inpatients' database
 d <- getData("depression-inpatients")
 
 # Show variable description
@@ -40,4 +30,12 @@ library(metapsyTools)
 runMetaAnalysis(d)
 ```
 
+### Installation {#installation}
 
+The `metapsyData` package lives in a **GitHub repository**. You can install it using the code below:
+
+``` r
+if (!require("pak"))
+  install.packages("pak")
+pak::pkg_install("metapsy-project/metapsyData")
+```

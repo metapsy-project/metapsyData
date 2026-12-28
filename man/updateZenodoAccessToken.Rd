@@ -9,15 +9,16 @@ updateZenodoAccessToken(token = NULL)
 \arguments{
 \item{token}{\code{character}. The Zenodo API access token. If \code{NULL}
 (default), the function will interactively prompt you to enter the token.
-You can create a token \href{https://zenodo.org/account/settings/applications/tokens/new/}{here}.}
+Tokens can be created \href{https://zenodo.org/account/settings/applications/tokens/new/}{on Zenodo}.}
 }
 \value{
 Invisibly returns \code{TRUE} if successful, \code{FALSE} otherwise.
 }
 \description{
-This function allows you to update or set your Zenodo API access token.
-The token will be saved to your \code{.Renviron} file for permanent storage
-and will also be set for the current R session.
+This function sets or updates your Zenodo API access token. The token is saved
+in your \code{.Renviron} file, so that it is available in all future R sessions, and is
+also set for the current session. A token is optional, but makes \code{\link[=getData]{getData()}} faster
+and less likely to reach Zenodo's rate limits.
 }
 \details{
 The function performs the following actions:
@@ -29,9 +30,10 @@ The function performs the following actions:
 \item If a token already exists in \code{.Renviron}, it will be updated
 }
 
-After updating the token, you may need to restart R/RStudio for the changes
-to take full effect, though the token will be available in the current
-session immediately.
+The token can be used in the current session immediately. Other R sessions that
+are already open must be restarted to use it.
+
+Treat your token like a password: do not include it in scripts that you share.
 }
 \examples{
 \dontrun{

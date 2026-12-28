@@ -9,7 +9,7 @@
 \arguments{
 \item{x}{An object of class \code{listData}.}
 
-\item{...}{Additional arguments.}
+\item{...}{Additional arguments (not used).}
 }
 \description{
 Prints the available databases returned by \code{\link[=listData]{listData()}}.

@@ -9,61 +9,61 @@ getData(shorthand,
         include.metadata = TRUE)
 }
 \arguments{
-\item{shorthand}{\code{character}. The shorthand assigned to the database that
+\item{shorthand}{\code{character}. The shorthand of the database that
 should be downloaded. Shorthands are listed under "Metadata" in the
-\href{https://docs.metapsy.org/databases}{database documentation entry}. Alternatively,
-all available databases and their shortcodes can be accessed by running \code{\link[=listData]{listData()}}.}
+\href{https://docs.metapsy.org/databases}{database documentation entry}. You can also
+run \code{\link[=listData]{listData()}} to see all available databases and their shorthands.}
 
 \item{version}{\code{character}. The version number to be downloaded. Default is
 \code{NULL}, which downloads the latest version.}
 
 \item{include.metadata}{\code{logical}. If set to \code{TRUE}, the function will
-return an \code{\link[R6:R6Class]{R6::R6Class()}} object that includes metadata associated with the database
-version. See "Value".}
+return an \code{\link[R6:R6Class]{R6::R6Class()}} object that also includes the metadata of this database
+version (see "Value"). If set to \code{FALSE}, only the dataset is returned.}
 }
 \value{
 If \code{include.metadata} is set to \code{TRUE}, the \code{getData} function
-will return both the requested dataset itself, as well as the metadata associated
-within in it. Metadata items included by default are:
+returns the requested dataset (stored in the \code{data} element) together with its
+metadata. The following metadata items are included:
 \itemize{
-\item \code{database.doi}: The digital object identifier of the database ("Concept DOI"
-in the \href{https://zenodo.org/}{Zenodo API}. This DOI will always resolve to the
-latest database version).
+\item \code{database.doi}: The digital object identifier of the database (the "Concept DOI"
+on \href{https://zenodo.org/}{Zenodo}). This DOI always resolves to the
+latest database version.
 \item \code{documentation.url}: URL of the database documentation entry on the
 \href{https://docs.metapsy.org/databases/}{Metapsy Documentation page}.
-\item \code{github.repo.url}: URL of the specific Github repository state at which the
-database was released.
-\item \code{last.search}: Date of the last search.
-\item \code{last.updated}: Date of the last database updated (release).
+\item \code{github.repo.url}: URL of the GitHub repository in the state in which this
+version was released.
+\item \code{last.search}: Date of the last literature search.
+\item \code{last.updated}: Date of the last database update (release).
 \item \code{license}: License of the database.
 \item \code{repository.download.url}: Link to download the entire database from Zenodo.
 \item \code{title}: Title of the database (including its version).
 \item \code{variable.description}: Description of the variables included in the dataset.
 \item \code{version}: Version of the database.
 \item \code{version.doi}: DOI associated with the specific version of the database. In contrast to
-the \code{database.doi}, this identifier will also link to this specific database version.
+the \code{database.doi}, this identifier always links to this specific version.
 }
 
 The returned \code{\link[R6:R6Class]{R6::R6Class()}} object also contains a few helpful functions,
-which can be called directly from the object:
+which can be called directly from the object, e.g. \code{d$openDocumentation()}:
 \itemize{
-\item \code{downloadZip()}: This will download the database (including metadata) as a
+\item \code{downloadZip()}: Downloads the database (including metadata) as a
 .zip file from its Zenodo repository.
-\item \code{openDocumentation()}: This opens the database documentation entry on
+\item \code{openDocumentation()}: Opens the database documentation entry on
 the \href{https://docs.metapsy.org/databases/}{Metapsy Documentation page}.
-\item \code{openGitRepo()}: This opens the Github repository of the database at the state of
+\item \code{openGitRepo()}: Opens the GitHub repository of the database in the state of
 its release.
-\item \code{returnMetadata()}: Returns the entire metadata stored in the \code{metapsyDatabase}
+\item \code{returnMetadata()}: Returns all metadata stored in the \code{metapsyDatabase}
 R6 object as a \code{list}.
-\item \code{variableDescription()}: This prints a variable description of the database
-in the R Console.
+\item \code{variableDescription()}: Prints a description of all variables in the database
+to the R console.
 }
 
-If \code{include.metadata} is \code{FALSE}, the function will return the dataset
+If \code{include.metadata} is \code{FALSE}, the function returns the dataset
 as a simple \code{data.frame}.
 }
 \description{
-This function allows to download all publicly available versions of Metapsy
+This function downloads any publicly available version of the Metapsy
 databases into your R environment.
 }
 \details{
@@ -80,8 +80,8 @@ Zenodo's rate limits, especially when fetching multiple pages of results.
 retrieve all versions, but this is faster with a token due to larger page sizes.
 }
 
-If no token is set, the function will optionally prompt you to set one. You can
-also set or update your token at any time using \code{\link[=updateZenodoAccessToken]{updateZenodoAccessToken()}}.
+If no token is set, the function asks if you want to set one; you can also
+continue without a token. You can set or update your token at any time using \code{\link[=updateZenodoAccessToken]{updateZenodoAccessToken()}}.
 
 To create a Zenodo API access token:
 \enumerate{
@@ -92,8 +92,8 @@ To create a Zenodo API access token:
 }
 
 The token will be saved to your \code{.Renviron} file for permanent storage across
-R sessions. The function automatically validates tokens and will clear invalid
-or expired tokens.
+R sessions. The function checks the token each time it is used. Tokens that turn
+out to be invalid or expired are removed, also from the \code{.Renviron} file.
 }
 \examples{
 \dontrun{

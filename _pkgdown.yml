@@ -1,40 +1,45 @@
+# The look of the website: pkgdown/extra.css, extra.js and templates/.
+# Build it with source("pkgdown/build.R"), which also updates the function list on the reference pages.
+# Note: getData() and listData() read pkgdown/assets/data/data-index.csv from GitHub. Do not move that file.
 template:
-  includes:
-    in_header:
-      - <script src="extra_script_header.js"></script>
-      - <link rel="stylesheet" href="extra.css">
-    after_body: <script src="extra_script.js"></script>
   bootstrap: 5
-  bootswatch: flatly
   bslib:
-    primary: "#313f45"
-    pkgdown-nav-height: 100px
-    code_font: {google: "Fira Code"}
-    headings-font-weight: 400
-    font-weight-normal: 300
-    nested-kbd-font-weight: 400
-    nav-link-font-weight: 400
+    primary: "#0372b7"
+    link-color: "#00699d"
     link-decoration: "none"
-    link-color: "#0372b7"
+    pkgdown-nav-height: 84px
 navbar:
   structure:
-    left: [reference]
-    right: [search, github, vu]
+    left: [reference, databases, tools]
+    right: [search, github]
+  components:
+    reference:
+      text: Function Reference
+      href: reference/index.html
+    databases:
+      text: "Databases ↗"
+      href: https://docs.metapsy.org/databases/
+    tools:
+      text: "metapsyTools ↗"
+      href: https://tools.metapsy.org
 footer:
   structure:
     left: developed_by
     right: null
 reference:
-- title: "Main functions"
+- title: "Main Functions"
+  desc: "Functions to find and download the databases."
   contents:
   - listData
   - getData
-- title: "Additional S3 methods & data"
+  - updateZenodoAccessToken
+- title: "S3 Methods"
+  desc: "How the objects returned by the main functions are printed."
   contents:
-  - depression
   - print.listData
   - print.metapsyDatabase
+- title: "Datasets"
+  desc: "Two datasets included in the package, available without download."
+  contents:
+  - depression
   - suicide
-  - updateZenodoAccessToken
-
-
