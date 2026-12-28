@@ -17,7 +17,7 @@ A `data.frame` with 411 rows and 20 variables, including:
 
 - `study`, `year`: Study name and year of publication.
 
-- `g`, `SE`: Effect size (Hedges' \\(g\\)) and its standard error.
+- `g`, `SE`: Effect size (Hedges' *g*) and its standard error.
 
 - `n_intervention`, `n_control`, `n`: Sample size in the intervention
   group, the control group, and in total.

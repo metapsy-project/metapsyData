@@ -10,7 +10,7 @@ template:
     pkgdown-nav-height: 84px
 navbar:
   structure:
-    left: [reference, databases, tools]
+    left: [reference, databases]
     right: [search, github]
   components:
     reference:
@@ -19,9 +19,6 @@ navbar:
     databases:
       text: "Databases ↗"
       href: https://docs.metapsy.org/databases/
-    tools:
-      text: "metapsyTools ↗"
-      href: https://tools.metapsy.org
 footer:
   structure:
     left: developed_by

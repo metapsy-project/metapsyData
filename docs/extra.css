@@ -141,9 +141,8 @@ a { color: var(--mt-link); }
 .mt-quick a { display: inline-flex; align-items: center; gap: 0.35rem; }
 .mt-quick code { padding: 0; color: inherit; background: none; font-family: var(--mt-mono); font-size: 0.6875rem; }
 .mt-quick img { display: block; width: auto; opacity: 0.8; }
-.mt-quick-hexagon { height: 0.92rem; transform: translateY(0.08rem); filter: brightness(0) invert(1); }
 .mt-quick-zenodo { height: 0.7rem; }
-@media (max-width: 767.98px) { .mt-quick { display: none; } }
+@media (max-width: 767.98px) { .mt-quick li + li { display: none; } } /* phones: metapsyTools only */
 
 /* ---------- Navbar: full width, directly below the stripe ----------------- */
 
