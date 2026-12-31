@@ -22,7 +22,8 @@ Imports:
   crayon, RCurl, httr, jsonlite, R6,
   utils, magrittr
 Suggests:
-  testthat (>= 3.0.0)
+  testthat (>= 3.2.0),
+  withr
 Config/testthat/edition: 3
 Encoding: UTF-8
 LazyData: true
