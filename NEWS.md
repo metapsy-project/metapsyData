@@ -1,4 +1,4 @@
-# metapsyData 0.3.1
+# metapsyData 0.3.2
 
 ## Wrong numbers in `getData()`
 
