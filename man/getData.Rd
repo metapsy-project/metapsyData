@@ -67,6 +67,11 @@ This function downloads any publicly available version of the Metapsy
 databases into your R environment.
 }
 \details{
+Columns of the dataset are returned as numbers if all values in them are numbers
+(written with a decimal comma or a decimal point). All other columns, for example
+those with entries such as \verb{6 to 8}, are returned as text. Identifiers such as
+\code{study} or \code{doi} are always returned as text.
+
 The function can work with or without a Zenodo API access token. While a token
 is not required, setting one provides several benefits:
 
