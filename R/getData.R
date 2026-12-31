@@ -57,6 +57,11 @@
 #'
 #' @details
 #'
+#' Columns of the dataset are returned as numbers if all values in them are numbers
+#' (written with a decimal comma or a decimal point). All other columns, for example
+#' those with entries such as `6 to 8`, are returned as text. Identifiers such as
+#' `study` or `doi` are always returned as text.
+#'
 #' The function can work with or without a Zenodo API access token. While a token
 #' is not required, setting one provides several benefits:
 #'
@@ -116,7 +121,6 @@
 #' @importFrom httr GET
 #' @importFrom jsonlite fromJSON
 #' @importFrom RCurl getURL
-#' @importFrom readr parse_number locale
 #' @importFrom utils read.csv browseURL
 #' @importFrom R6 R6Class
 #'
@@ -769,36 +773,8 @@ getData = function(shorthand,
     read.csv(text = ., sep = ";") %>%
     {.[,"X"] = NULL;.}
 
-  # Parse numerics
-  apply(data, 2, function(x){
-    suppressWarnings({
-      readr::parse_number(x, locale = readr::locale(decimal_mark = ","))
-    }) -> col
-    ifelse(is.null(attr(col, "problems")), return(col), return(x))
-  }, simplify = FALSE) %>%
-    as.data.frame() -> dataClean
-
-  # study and .id are never parsed
-  within(dataClean, {
-    study = data$study
-    .id = data$.id
-  }) -> dataClean
-
-  # Define other variables to never be parsed
-  if ("multi_arm1" %in% colnames(dataClean)){
-    dataClean$multi_arm1 = data$multi_arm1 }
-  if ("multi_arm2" %in% colnames(dataClean)){
-    dataClean$multi_arm2 = data$multi_arm2 }
-  if ("dose_arm1" %in% colnames(dataClean)){
-    dataClean$dose_arm1 = data$dose_arm1 }
-  if ("dose_arm2" %in% colnames(dataClean)){
-    dataClean$dose_arm2 = data$dose_arm2 }
-  if ("study_time_point" %in% colnames(dataClean)){
-    dataClean$study_time_point = data$study_time_point }
-  if ("doi" %in% colnames(dataClean)){
-    dataClean$doi = data$doi }
-  if ("registration_number" %in% colnames(dataClean)){
-    dataClean$registration_number = data$registration_number }
+  # Parse numerics (identifiers such as study or doi are never parsed)
+  dataClean = parseNumericColumns(data)
 
   if (isTRUE(include.metadata)){
     metapsyDatabaseObject$data = dataClean
