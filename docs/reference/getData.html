@@ -5,7 +5,7 @@ databases into your R environment."><meta property="og:image" content="/logo.png
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
     <div class="mt-strip">
   <div class="mt-frame mt-strip-inner">
-    <a class="external-link mt-news" href="https://docs.metapsy.org/databases/"><span class="mt-news-label"><span class="mt-news-kicker">Version 0.3.0</span>  Browse the databases</span><svg width="11" height="11" viewbox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+    <a class="external-link mt-news" href="https://docs.metapsy.org/databases/"><span class="mt-news-label"><span class="mt-news-kicker">Version 0.3.2</span>  Browse the databases</span><svg width="11" height="11" viewbox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
     <ul class="mt-quick" aria-label="Metapsy links"><li><a href="https://tools.metapsy.org" class="external-link"><code>metapsyTools</code></a></li>
       <li><a href="https://docs.metapsy.org" class="external-link">Documentation</a></li>
       <li><a href="https://github.com/metapsy-project" class="external-link"><span class="fab fa-github" aria-hidden="true"></span><code>metapsy-project</code></a></li>
@@ -13,12 +13,13 @@ databases into your R environment."><meta property="og:image" content="/logo.png
     </ul></div>
 </div>
 <nav class="navbar navbar-expand-lg mt-nav" aria-label="Site navigation"><div class="mt-frame mt-nav-inner">
-    <a class="navbar-brand mt-brand" href="../index.html">metapsyData<sup class="mt-version"><span class="visually-hidden">version </span>0.3.0</sup></a>
+    <a class="navbar-brand mt-brand" href="../index.html">metapsyData<sup class="mt-version"><span class="visually-hidden">version </span>0.3.2</sup></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Function Reference</a></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://docs.metapsy.org/databases/">Databases ↗</a></li>
       </ul><ul class="navbar-nav mt-nav-right"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -122,7 +123,14 @@ as a simple <code>data.frame</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>The function can work with or without a Zenodo API access token. While a token
+    <p>Columns of the dataset are returned as numbers if all values in them are numbers
+(written with a decimal comma or a decimal point). All other columns, for example
+those with entries such as <code>6 to 8</code>, are returned as text. Identifiers such as
+<code>study</code> or <code>doi</code> are always returned as text.</p>
+<p>The metadata are retrieved from Zenodo. If Zenodo is not available, the function
+uses a copy at <a href="https://docs.metapsy.org" class="external-link">docs.metapsy.org</a>, which is updated
+with each release. The data themselves are always downloaded from GitHub.</p>
+<p>The function can work with or without a Zenodo API access token. While a token
 is not required, setting one provides several benefits:</p>
 <ul><li><p><strong>Higher rate limits</strong>: Authenticated requests can fetch up to 100 records
 per page, compared to 25 records per page for unauthenticated requests. This

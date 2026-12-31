@@ -72,6 +72,10 @@ Columns of the dataset are returned as numbers if all values in them are numbers
 those with entries such as \verb{6 to 8}, are returned as text. Identifiers such as
 \code{study} or \code{doi} are always returned as text.
 
+The metadata are retrieved from Zenodo. If Zenodo is not available, the function
+uses a copy at \href{https://docs.metapsy.org}{docs.metapsy.org}, which is updated
+with each release. The data themselves are always downloaded from GitHub.
+
 The function can work with or without a Zenodo API access token. While a token
 is not required, setting one provides several benefits:
 

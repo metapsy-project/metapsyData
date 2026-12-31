@@ -430,7 +430,7 @@ main dd > :last-child { margin-bottom: 0; }
 
 /* ---------- Code ------------------------------------------------------------ */
 
-code { font-family: var(--mt-mono); }
+code { font-family: var(--mt-mono); -webkit-hyphens: none; hyphens: none; }
 :root :is(main, aside) :not(pre) > code { padding: 0.12em 0.3em; border-radius: 0; color: var(--mt-code); background: var(--mt-panel); font-size: 0.9em; overflow-wrap: anywhere; }
 main a code, main :not(pre) > code a { color: var(--mt-link); }
 :root main :is(h1, h2, h3, h4) code, :root #toc a code { padding: 0; background: none; color: inherit; }

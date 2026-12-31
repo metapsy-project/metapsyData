@@ -62,6 +62,10 @@
 #' those with entries such as `6 to 8`, are returned as text. Identifiers such as
 #' `study` or `doi` are always returned as text.
 #'
+#' The metadata are retrieved from Zenodo. If Zenodo is not available, the function
+#' uses a copy at [docs.metapsy.org](https://docs.metapsy.org), which is updated
+#' with each release. The data themselves are always downloaded from GitHub.
+#'
 #' The function can work with or without a Zenodo API access token. While a token
 #' is not required, setting one provides several benefits:
 #'
@@ -257,7 +261,8 @@ getData = function(shorthand,
       return(NULL)
     })
 
-    if (is.null(test_response)) return(FALSE)
+    # No answer says nothing about the token
+    if (is.null(test_response)) return(NA)
 
     status = httr::status_code(test_response)
     response_text = rawToChar(test_response[["content"]])
@@ -291,7 +296,10 @@ getData = function(shorthand,
   # Validate token if present
   if (zenodo_token != "") {
     message("- ", crayon::magenta("[INFO] "), "Validating Zenodo API access token...")
-    if (!validate_zenodo_token(zenodo_token)) {
+    token_valid = validate_zenodo_token(zenodo_token)
+    if (is.na(token_valid)) {
+      message("- ", crayon::magenta("[INFO] "), "Token could not be checked, because Zenodo did not answer.")
+    } else if (!token_valid) {
       message("- ", crayon::magenta("[WARNING] "), "Token appears to be invalid or expired. Clearing token.")
       zenodo_token = ""
       Sys.unsetenv("ZENODO_ACCESS_TOKEN")
@@ -388,7 +396,7 @@ getData = function(shorthand,
     }
 
     # Make API request
-    response = httr::GET(api_url)
+    response = httr::GET(api_url, httr::timeout(30))
     status = httr::status_code(response)
     response_text = rawToChar(response[["content"]])
 
@@ -420,65 +428,86 @@ getData = function(shorthand,
     message("- ", crayon::green("[OK] "), "Using Zenodo API access token.")
   }
 
-  response_data = fetch_page(1)
+  fetch_records = function() {
+    response_data = fetch_page(1)
 
-  # Determine actual page size being used (might be 25 if token was invalid)
-  # Check by looking at the number of records returned
-  if ("hits" %in% names(response_data) && "hits" %in% names(response_data$hits)) {
-    actual_page_size = length(response_data$hits$hits)
-    # If we got 25 records and have a token, token might have been invalidated
-    if (actual_page_size == 25 && zenodo_token != "" && page_size == 100) {
-      message("- ", crayon::magenta("[INFO] "),
-              "Using smaller page size (25). Token may not be valid for this request.")
-      page_size = 25
-      zenodo_token = ""  # Don't use token for subsequent requests
-    }
-  } else {
-    actual_page_size = length(response_data)
-  }
-
-  # Check pagination info
-  total_records = if ("hits" %in% names(response_data) && "total" %in% names(response_data$hits)) {
-    response_data$hits$total
-  } else if ("hits" %in% names(response_data) && "hits" %in% names(response_data$hits)) {
-    length(response_data$hits$hits)
-  } else {
-    length(response_data)
-  }
-
-  # Records API returns a list with 'hits' containing the records
-  if ("hits" %in% names(response_data) && "hits" %in% names(response_data$hits)) {
-    all_records = response_data$hits$hits
-  } else {
-    # Fallback: try direct access if structure is different
-    all_records = response_data
-  }
-
-  # Fetch additional pages if needed
-  if (total_records > page_size) {
-    total_pages = ceiling(total_records / page_size)
-    if (total_pages > 1) {
-      message("- ", crayon::green("[OK] "), "Found ", total_records, " versions. Fetching all pages (", total_pages, " pages)...")
-      for (page in 2:total_pages) {
-        # Use token only if it's still valid
-        page_data = fetch_page(page, use_token = (zenodo_token != ""))
-        page_records = if ("hits" %in% names(page_data) && "hits" %in% names(page_data$hits)) {
-          page_data$hits$hits
-        } else {
-          page_data
-        }
-        # Append records to the list
-        if (is.list(all_records) && is.list(page_records)) {
-          all_records = append(all_records, page_records)
-        } else {
-          all_records = c(all_records, page_records)
-        }
+    # Determine actual page size being used (might be 25 if token was invalid)
+    # Check by looking at the number of records returned
+    if ("hits" %in% names(response_data) && "hits" %in% names(response_data$hits)) {
+      actual_page_size = length(response_data$hits$hits)
+      # If we got 25 records and have a token, token might have been invalidated
+      if (actual_page_size == 25 && zenodo_token != "" && page_size == 100) {
+        message("- ", crayon::magenta("[INFO] "),
+                "Using smaller page size (25). Token may not be valid for this request.")
+        page_size = 25
+        zenodo_token = ""  # Don't use token for subsequent requests
       }
-      message("- ", crayon::green("[OK] "), "Retrieved all ", length(all_records), " versions.")
+    } else {
+      actual_page_size = length(response_data)
     }
+
+    # Check pagination info
+    total_records = if ("hits" %in% names(response_data) && "total" %in% names(response_data$hits)) {
+      response_data$hits$total
+    } else if ("hits" %in% names(response_data) && "hits" %in% names(response_data$hits)) {
+      length(response_data$hits$hits)
+    } else {
+      length(response_data)
+    }
+
+    # Records API returns a list with 'hits' containing the records
+    if ("hits" %in% names(response_data) && "hits" %in% names(response_data$hits)) {
+      all_records = response_data$hits$hits
+    } else {
+      # Fallback: try direct access if structure is different
+      all_records = response_data
+    }
+
+    # Fetch additional pages if needed
+    if (total_records > page_size) {
+      total_pages = ceiling(total_records / page_size)
+      if (total_pages > 1) {
+        message("- ", crayon::green("[OK] "), "Found ", total_records, " versions. Fetching all pages (", total_pages, " pages)...")
+        for (page in 2:total_pages) {
+          # Use token only if it's still valid
+          page_data = fetch_page(page, use_token = (zenodo_token != ""))
+          page_records = if ("hits" %in% names(page_data) && "hits" %in% names(page_data$hits)) {
+            page_data$hits$hits
+          } else {
+            page_data
+          }
+          # Append records to the list
+          if (is.list(all_records) && is.list(page_records)) {
+            all_records = append(all_records, page_records)
+          } else {
+            all_records = c(all_records, page_records)
+          }
+        }
+        message("- ", crayon::green("[OK] "), "Retrieved all ", length(all_records), " versions.")
+      }
+    }
+
+    return(all_records)
   }
 
-  records = all_records
+  # If Zenodo cannot be used, take the metadata from the Metapsy documentation
+  zenodo_error = NULL
+  records = tryCatch({
+    zenodo_records = fetch_records()
+    if (length(zenodo_records) == 0) stop("No records returned.")
+    zenodo_records
+  }, error = function(e) {
+    # Never show the token, which is part of the requested URL
+    zenodo_error <<- gsub("access_token=[^& ]*", "access_token=***", conditionMessage(e))
+    message("- ", crayon::magenta("[INFO] "),
+            "Zenodo is not available. Using the copy of the metadata at ",
+            "docs.metapsy.org instead, which may not include the newest release.")
+    tryCatch(getMetadataCopy(conceptdoi), error = function(e2) {
+      stop("Could not retrieve the metadata of '", shorthand, "'.\n",
+           "Zenodo: ", zenodo_error, "\n",
+           "docs.metapsy.org: ", conditionMessage(e2), call. = FALSE)
+    })
+  })
 
   # Convert records API structure to match deposit API structure for compatibility
   # Records API has: records$metadata$version, records$metadata$related_identifiers, etc.
@@ -606,7 +635,9 @@ getData = function(shorthand,
 
     if (!version %in% all_versions){
       stop("The specified database version '", version, "' was not found. ",
-           "Available versions: ", paste(all_versions, collapse = ", "))
+           "Available versions: ", paste(all_versions, collapse = ", "),
+           if (!is.null(zenodo_error)) paste0(
+             "\nZenodo was not available, so a very recent release may be missing."))
     }
     message("- ", crayon::green("[OK] "), "Retrieving version ",
             version, "...")
@@ -746,11 +777,12 @@ getData = function(shorthand,
         metapsyDatabase$new(
           NA, title, metadata$version, safe_as_date(modified),
           last_search_date,
-          conceptdoi, doi, files[[1]]$links$download,
+          conceptdoi, doi, files[[1]]$links$self,
           metadata$related_identifiers[[1]]$identifier,
           paste0("https://docs.metapsy.org/databases/",
                  dataIndex[shorthand, "url"], "/"),
-          metadata$license,
+          # Text or a data.frame with an `id`, depending on the source
+          c(unlist(metadata$license, use.names = FALSE), NA_character_)[1],
           paste0("https://raw.githubusercontent.com/metapsy-project/",
                  dataIndex[shorthand, "repo"], "/", version,
                  "/metadata/variable_description.json") %>%
